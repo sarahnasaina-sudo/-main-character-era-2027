@@ -70,7 +70,7 @@ goals:[
 ['Bonheur & épanouissement',['Être plus douce avec moi-même','Oser sortir de ma zone de confort','Créer de beaux souvenirs','Célébrer mes petites victoires']]
 ],checks:{},months:{},books:[],films:[],dreams:[],memories:[],letter:''};
 let data;
-try{data={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};data.goals=defaults.goals}catch(e){data={...defaults}}
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');data={...defaults,...saved};data.goals=defaults.goals;data.checks=saved.checks||{};data.months=saved.months||{};data.books=Array.isArray(saved.books)?saved.books:[];data.films=Array.isArray(saved.films)?saved.films:[];data.dreams=Array.isArray(saved.dreams)?saved.dreams:[];data.memories=Array.isArray(saved.memories)?saved.memories:[];data.letter=saved.letter||'';}catch(e){data={...defaults}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));renderProgress()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function tab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
@@ -87,4 +87,4 @@ const goalVisuals=[
 {key:'bonheur',alt:'Fleurs et lumière',url:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85',caption:'Collectionner les petits bonheurs.'}
 ];
 function visualFor(name){if(name.includes('beauté'))return goalVisuals[0];if(name.includes('littérature'))return goalVisuals[1];if(name.includes('Cinéma'))return goalVisuals[2];if(name.includes('Écriture'))return goalVisuals[3];if(name.includes('Sport'))return goalVisuals[4];if(name.includes('Foi'))return goalVisuals[5];if(name.includes('Argent'))return goalVisuals[6];return goalVisuals[7]}
-function renderObjectifs(){document.getElementById('goalList').innerHTML=data.goals.map(([name,items])=>{const v=visualFor(name);return `<article class="goal-category"><div class="goal-cover"><img src="${v.url}" alt="${esc(v.alt)}" loading="lazy"><span class="goal-cover-label">${esc(name)}</span></div><h3>${esc(name)}</h3><p class="goal-caption">${esc(v.caption)}</p>${items.map(x=>`<label class="item ${data.checks[x]?'done':''}"><input type="checkb
+function renderObjectifs(){document.getElementById('goalList').innerHTML=data.goals.map(([name,items])=>{const v=visualFor
